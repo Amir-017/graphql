@@ -5,13 +5,15 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path/win32';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [MongooseModule.forRoot('mongodb://localhost/graphql-nestjs'),
      GraphQLModule.forRoot<ApolloDriverConfig>({
     driver: ApolloDriver,
      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
-  })],
+  }),
+     UsersModule],
   controllers: [AppController],
   providers: [AppService],
 })
