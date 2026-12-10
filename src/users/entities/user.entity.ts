@@ -1,5 +1,8 @@
 import { ObjectType, Field, Int, } from '@nestjs/graphql';
+import { Schema, SchemaFactory } from '@nestjs/mongoose';
 
+
+@Schema()
 @ObjectType()
 export class User {
   @Field()
@@ -11,3 +14,5 @@ export class User {
     @Field(type => Int)
   age: number;
 }
+
+export const UserSchema = SchemaFactory.createForClass(User);
