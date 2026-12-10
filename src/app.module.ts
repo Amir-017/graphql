@@ -2,10 +2,17 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { MongooseModule } from '@nestjs/mongoose';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { join } from 'path/win32';
 
 @Module({
-  imports: [MongooseModule.forRoot('mongodb://localhost/graphql-nestjs')],
+  imports: [MongooseModule.forRoot('mongodb://localhost/graphql-nestjs'),
+     GraphQLModule.forRoot<ApolloDriverConfig>({
+    driver: ApolloDriver,
+     autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+  })],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
