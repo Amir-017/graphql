@@ -13,19 +13,22 @@ export class UsersService {
     return createdUser;
   }
 
-  findAll() {
-    return this.userModel.find();
+  async findAll() {
+    const users = await this.userModel.find();
+    return users; 
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: number) {
+    const user = await this.userModel.findById(id).exec();
+    return user;
+  }
+  async update(id: number, updateUserInput: UpdateUserInput) {
+    const user = await this.userModel.findByIdAndUpdate(id, updateUserInput, { new: true }).exec();
+    return user;
   }
 
-  update(id: number, updateUserInput: UpdateUserInput) {
-    return `This action updates a #${id} user`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: number) {
+    const user = await this.userModel.findByIdAndDelete(id).exec();
+    return user;
   }
 }
