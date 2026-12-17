@@ -7,6 +7,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
 import { UsersModule } from './users/users.module.js';
+import { ProductsModule } from './products/products.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,8 @@ import { UsersModule } from './users/users.module.js';
     }),
 
     UsersModule,
+
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
