@@ -18,13 +18,21 @@ export class User {
   age: number;
 }
 
+
+
+@Schema()
+@ObjectType()
+export class Users {
+  @Field( type => [User])
+  @Prop({ type: [User], required: true })
+  users: User[];
+
+    @Field()
+  @Prop({ required: true })
+  checkRead: string;
+
+    @Field(type => Int)
+  @Prop({ required: true })
+  status: number;
+}
 export const UserSchema = SchemaFactory.createForClass(User);
-
-
-// # mutation{
-// #   createUser(createUserInput:{name:"amir",email:"amir@test.com",age:23}){
-// #     name,
-// #     email,
-// #     age
-// #   }
-//  # }

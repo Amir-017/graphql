@@ -15,20 +15,25 @@ export class UsersService {
 
   async findAll() {
     const users = await this.userModel.find();
-    return users; 
+    return {
+      users,  
+      "checkRead": "success",
+      "status": 200
+    }; 
   }
 
-  async findOne(id: number) {
-    const user = await this.userModel.findById(id).exec();
+  async findOne(name: string) {
+    const user = await this.userModel.findOne({ name }).exec();
     return user;
   }
-  async update(id: number, updateUserInput: UpdateUserInput) {
-    const user = await this.userModel.findByIdAndUpdate(id, updateUserInput, { new: true }).exec();
+  async update(name: string, updateUserInput: UpdateUserInput) {
+    const user = await this.userModel.findOneAndUpdate({ name }, updateUserInput, { new: true }).exec();
     return user;
   }
 
-  async remove(id: number) {
-    const user = await this.userModel.findByIdAndDelete(id).exec();
+  async remove(name: string) {
+    const user = await this.userModel.findOneAndDelete({ name }).exec();
     return user;
   }
 }
+    

@@ -1,6 +1,6 @@
 import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
 import { UsersService } from './users.service.js';
-import { User } from './entities/user.entity.js';
+import { User, Users } from './entities/user.entity.js';
 import { CreateUserInput } from './dto/create-user.input.js';
 import { UpdateUserInput } from './dto/update-user.input.js';
 
@@ -13,23 +13,23 @@ export class UsersResolver {
     return this.usersService.create(createUserInput);
   }
     
-  @Query(() => [User], { name: 'users' })
+  @Query(() => Users, { name: 'Allusers' })
   findAll() {
     return this.usersService.findAll();
   }
 
   @Query(() => User, { name: 'user' })
-  findOne(@Args('id', { type: () => Int }) id: number) {
-    return this.usersService.findOne(id);
+  findOne(@Args('name') name: string) {
+    return this.usersService.findOne(name);
   }
 
   @Mutation(() => User)
-  updateUser(@Args('updateUserInput') updateUserInput: UpdateUserInput) {
-    return this.usersService.update(updateUserInput.id, updateUserInput);
+  updateUser(@Args('name') name: string, @Args('updateUserInput') updateUserInput: UpdateUserInput) {
+    return this.usersService.update(name || '', updateUserInput);
   }
 
   @Mutation(() => User)
-  removeUser(@Args('id', { type: () => Int }) id: number) {
-    return this.usersService.remove(id);
+  removeUser(@Args('name') name: string) {
+    return this.usersService.remove(name);
   }
 }

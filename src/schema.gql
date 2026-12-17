@@ -8,15 +8,21 @@ type User {
   age: Int!
 }
 
-type Query {
+type Users {
   users: [User!]!
-  user(id: Int!): User!
+  checkRead: String!
+  status: Int!
+}
+
+type Query {
+  Allusers: Users!
+  user(name: String!): User!
 }
 
 type Mutation {
   createUser(createUserInput: CreateUserInput!): User!
-  updateUser(updateUserInput: UpdateUserInput!): User!
-  removeUser(id: Int!): User!
+  updateUser(name: String!, updateUserInput: UpdateUserInput!): User!
+  removeUser(name: String!): User!
 }
 
 input CreateUserInput {
@@ -29,5 +35,4 @@ input UpdateUserInput {
   name: String
   email: String
   age: Int
-  id: Int!
 }
