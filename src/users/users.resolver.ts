@@ -19,17 +19,17 @@ export class UsersResolver {
   }
 
   @Query(() => User, { name: 'user' })
-  findOne(@Args('name') name: string) {
-    return this.usersService.findOne(name);
+  findOne(@Args('id') id: string) {
+    return this.usersService.findOne(id);
   }
 
   @Mutation(() => User)
-  updateUser(@Args('name') name: string, @Args('updateUserInput') updateUserInput: UpdateUserInput) {
-    return this.usersService.update(name || '', updateUserInput);
+  updateUser(@Args('id') id: string, @Args('updateUserInput') updateUserInput: UpdateUserInput) {
+    return this.usersService.update(id || '', updateUserInput);
   }
 
   @Mutation(() => User)
-  removeUser(@Args('name') name: string) {
-    return this.usersService.remove(name);
+  removeUser(@Args('id') id: string) {
+    return this.usersService.remove(id || '');
   }
 }

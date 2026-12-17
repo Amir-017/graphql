@@ -3,7 +3,8 @@
 # ------------------------------------------------------
 
 type User {
-  name: String!
+  id: ID!
+  name: String
   email: String!
   age: Int!
 }
@@ -16,17 +17,17 @@ type Users {
 
 type Query {
   Allusers: Users!
-  user(name: String!): User!
+  user(id: String!): User!
 }
 
 type Mutation {
   createUser(createUserInput: CreateUserInput!): User!
-  updateUser(name: String!, updateUserInput: UpdateUserInput!): User!
-  removeUser(name: String!): User!
+  updateUser(id: String!, updateUserInput: UpdateUserInput!): User!
+  removeUser(id: String!): User!
 }
 
 input CreateUserInput {
-  name: String!
+  name: String
   email: String!
   age: Int!
 }

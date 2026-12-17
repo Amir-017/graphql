@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserInput } from './dto/create-user.input.js';
 import { UpdateUserInput } from './dto/update-user.input.js';
 import { InjectModel } from '@nestjs/mongoose';
@@ -22,18 +22,35 @@ export class UsersService {
     }; 
   }
 
-  async findOne(name: string) {
-    const user = await this.userModel.findOne({ name }).exec();
-    return user;
+  async findOne(id: string) {
+    const user = await this.userModel.findOne({ _id: id }).exec();
+    if(!user) throw new NotFoundException(`User with id ${id} not found`);
+    return {
+      id: user?._id.toString(),
+      name: user?.name,
+      email: user?.email,
+      age: user?.age,
+      
+    };
   }
-  async update(name: string, updateUserInput: UpdateUserInput) {
-    const user = await this.userModel.findOneAndUpdate({ name }, updateUserInput, { new: true }).exec();
-    return user;
+  async update(id: string, updateUserInput: UpdateUserInput) {
+    const user = await this.userModel.findOneAndUpdate({ _id: id }, updateUserInput, { new: true }).exec();
+    return {
+      id: user?._id.toString(),
+      name: user?.name,
+      email: user?.email,
+      age: user?.age,
+    };
   }
 
-  async remove(name: string) {
-    const user = await this.userModel.findOneAndDelete({ name }).exec();
-    return user;
+  async remove(id: string) {
+    const user = await this.userModel.findOneAndDelete({ _id: id }).exec();
+    return {
+      id: user?._id.toString(),
+      name: user?.name,
+      email: user?.email,
+      age: user?.age,
+    };
   }
 }
     

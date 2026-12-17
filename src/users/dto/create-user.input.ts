@@ -3,7 +3,7 @@ import { IsEmail, IsString, Max, Min } from 'class-validator';
 
 @InputType()
 export class CreateUserInput {
- @Field()
+ @Field({nullable: true})
  @IsString({ message: 'Name must be a string' })
   name: string;
 

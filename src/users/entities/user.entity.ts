@@ -1,12 +1,17 @@
-import { ObjectType, Field, Int, } from '@nestjs/graphql';
+import { ObjectType, Field, Int, ID, } from '@nestjs/graphql';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
 
 @Schema()
 @ObjectType()
 export class User {
-  @Field()
-  @Prop({ required: true })
+  
+   @Field(type => ID)
+  @Prop()
+  id: string;
+
+  @Field({nullable: true})
+  @Prop({ required: false })
   name: string;
 
     @Field()
