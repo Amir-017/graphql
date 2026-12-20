@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { ProductsService } from './products.service.js';
 import { Product } from './entities/product.entity.js';
 import { CreateProductInput } from './dto/create-product.input.js';
@@ -12,14 +12,14 @@ export class ProductsResolver {
   createProduct(@Args('createProductInput') createProductInput: CreateProductInput) {
     return this.productsService.create(createProductInput);
   }
-    
+
   @Query(() => [Product], { name: 'products' })
   findAll() {
     return this.productsService.findAll();
   }
 
   @Query(() => Product, { name: 'product' })
-  findOne(@Args('id', { type: () => Int }) id: number) {
+  findOne(@Args('id') id: string) {
     return this.productsService.findOne(id);
   }
 
@@ -29,7 +29,7 @@ export class ProductsResolver {
   }
 
   @Mutation(() => Product)
-  removeProduct(@Args('id', { type: () => Int }) id: number) {
+  removeProduct(@Args('id') id: string) {
     return this.productsService.remove(id);
   }
 }

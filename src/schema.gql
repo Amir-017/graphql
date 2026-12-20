@@ -26,7 +26,7 @@ type Query {
   Allusers: Users!
   user(id: String!): User!
   products: [Product!]!
-  product(id: Int!): Product!
+  product(id: String!): Product!
 }
 
 type Mutation {
@@ -35,7 +35,7 @@ type Mutation {
   removeUser(id: String!): User!
   createProduct(createProductInput: CreateProductInput!): Product!
   updateProduct(updateProductInput: UpdateProductInput!): Product!
-  removeProduct(id: Int!): Product!
+  removeProduct(id: String!): Product!
 }
 
 input CreateUserInput {
@@ -53,12 +53,12 @@ input UpdateUserInput {
 input CreateProductInput {
   name: String!
   price: Float!
-  userId: String!
+  userId: ID!
 }
 
 input UpdateProductInput {
   name: String
   price: Float
-  userId: String
-  id: Int!
+  userId: ID
+  id: ID!
 }

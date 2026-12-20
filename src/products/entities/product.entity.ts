@@ -5,24 +5,25 @@ import mongoose, { HydratedDocument } from 'mongoose';
 import { User } from '../../users/entities/user.entity.js';
 
 export type ProductDocument = HydratedDocument<Product>;
+
 @ObjectType()
 @Schema()
 export class Product {
-  @Field(type => ID)
+  @Field(() => ID)
   @Prop()
   productId: string;
 
   @Field()
   @Prop({ required: true })
-  name: string;
-  
+  name?: string;
+
   @Field()
-  @Prop({type: Number, required: true})
+  @Prop({ type: Number, required: true })
   price: number;
 
-  @Field(Type => User)
+  @Field(() => User)
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User' })
-  userId: string;
+  userId: User | string;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);
