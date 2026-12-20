@@ -12,7 +12,7 @@ export class ProductsResolver {
   createProduct(@Args('createProductInput') createProductInput: CreateProductInput) {
     return this.productsService.create(createProductInput);
   }
-
+    
   @Query(() => [Product], { name: 'products' })
   findAll() {
     return this.productsService.findAll();

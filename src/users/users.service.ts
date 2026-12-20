@@ -15,8 +15,15 @@ export class UsersService {
 
   async findAll() {
     const users = await this.userModel.find();
+    const newUsers =  users.map((user)=>({
+      id: user?._id.toString(),
+      name: user?.name,
+      email: user?.email,
+      age: user?.age,
+    }));
+    console.log(newUsers);
     return {
-      users,  
+      users: newUsers,  
       "checkRead": "success",
       "status": 200
     }; 

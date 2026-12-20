@@ -16,8 +16,10 @@ type Users {
 }
 
 type Product {
-  """Example field (placeholder)"""
-  exampleField: Int!
+  productId: ID!
+  name: String!
+  price: Float!
+  userId: User!
 }
 
 type Query {
@@ -49,12 +51,14 @@ input UpdateUserInput {
 }
 
 input CreateProductInput {
-  """Example field (placeholder)"""
-  exampleField: Int!
+  name: String!
+  price: Float!
+  userId: String!
 }
 
 input UpdateProductInput {
-  """Example field (placeholder)"""
-  exampleField: Int
+  name: String
+  price: Float
+  userId: String
   id: Int!
 }
