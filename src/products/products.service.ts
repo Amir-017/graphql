@@ -33,9 +33,9 @@ export class ProductsService {
       this.validateObjectId(updateProductInput.userId, 'User ID');
     }
 
-    const { id: _id, ...update } = updateProductInput;
+    
     const product = await this.productModel
-      .findByIdAndUpdate(id, update, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, updateProductInput, { new: true, runValidators: true })
       .populate('userId')
       .exec();
 
@@ -48,6 +48,12 @@ export class ProductsService {
     const product = await this.productModel.findByIdAndDelete(id).populate('userId').exec();
     if (!product) throw new NotFoundException(`Product with ID ${id} not found`);
     return this.toResponse(product);
+  }
+
+  async removeAll() {
+    const products = await this.productModel.find().populate('userId').exec();
+    await this.productModel.deleteMany().exec();
+    return products.map((product) => this.toResponse(product));
   }
 
   private validateObjectId(id: string, fieldName: string) {

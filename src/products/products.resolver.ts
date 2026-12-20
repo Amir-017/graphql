@@ -24,12 +24,17 @@ export class ProductsResolver {
   }
 
   @Mutation(() => Product)
-  updateProduct(@Args('updateProductInput') updateProductInput: UpdateProductInput) {
-    return this.productsService.update(updateProductInput.id, updateProductInput);
+  updateProduct(@Args('id') id: string, @Args('updateProductInput') updateProductInput: UpdateProductInput) {
+    return this.productsService.update(id, updateProductInput);
   }
 
   @Mutation(() => Product)
   removeProduct(@Args('id') id: string) {
     return this.productsService.remove(id);
+  }
+
+    @Mutation(() => [Product])
+  removeAllProduct() {
+    return this.productsService.removeAll();
   }
 }

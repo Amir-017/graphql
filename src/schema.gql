@@ -34,8 +34,9 @@ type Mutation {
   updateUser(id: String!, updateUserInput: UpdateUserInput!): User!
   removeUser(id: String!): User!
   createProduct(createProductInput: CreateProductInput!): Product!
-  updateProduct(updateProductInput: UpdateProductInput!): Product!
+  updateProduct(id: String!, updateProductInput: UpdateProductInput!): Product!
   removeProduct(id: String!): Product!
+  removeAllProduct: [Product!]!
 }
 
 input CreateUserInput {
@@ -60,5 +61,4 @@ input UpdateProductInput {
   name: String
   price: Float
   userId: ID
-  id: ID!
 }
