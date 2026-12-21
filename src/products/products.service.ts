@@ -50,10 +50,15 @@ export class ProductsService {
     return this.toResponse(product);
   }
 
-  async removeAll() {
-    const products = await this.productModel.find().populate('userId').exec();
-    await this.productModel.deleteMany().exec();
-    return products.map((product) => this.toResponse(product));
+  async removeAll() {    
+    // const products = await this.productModel.find().exec();
+    // if (products.length === 0) {
+    //   throw new NotFoundException('No products found to delete');
+    // }
+    // await this.productModel.deleteMany().exec();
+    // return products.map((product) => this.toResponse(product));
+    const products = await this.productModel.deleteMany().exec();
+    return products
   }
 
   private validateObjectId(id: string, fieldName: string) {

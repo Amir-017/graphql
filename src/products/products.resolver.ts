@@ -33,7 +33,7 @@ export class ProductsResolver {
     return this.productsService.remove(id);
   }
 
-    @Mutation(() => [Product])
+  @Mutation(() => [Product])
   removeAllProduct() {
     return this.productsService.removeAll();
   }
