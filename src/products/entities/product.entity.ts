@@ -39,7 +39,7 @@ export class Product {
 
   @Field(() => User)
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User' })
-  userId: User | string;
+  user: User | string;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);

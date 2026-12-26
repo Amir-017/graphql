@@ -15,6 +15,6 @@ export class CreateProductInput {
   @Field(() => ID)
   @IsString({ message: 'User ID must be a string' })
   @IsNotEmpty({ message: 'User ID must not be empty' })
-  userId: string;
+  user: string;
 }
 

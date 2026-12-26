@@ -10,18 +10,18 @@ export class ProductsService {
   constructor(@InjectModel('Product') private readonly productModel: Model<Product>) { }
 
   async create(createProductInput: CreateProductInput) {
-    this.validateObjectId(createProductInput.userId, 'User ID');
-    const createdProduct = await (await this.productModel.create(createProductInput)).populate('userId');
+    this.validateObjectId(createProductInput.user, 'User ID');
+    const createdProduct = await (await this.productModel.create(createProductInput)).populate('user');
     return this.toResponse(createdProduct);
   }
   async findAll() {
-    const products = await this.productModel.find().populate('userId').exec();
+    const products = await this.productModel.find().populate('user').exec();
     return products.map((product) => this.toResponse(product));
   }
 
   async findOne(id: string) {
     this.validateObjectId(id, 'Product ID');
-    const product = await this.productModel.findById(id).populate('userId').exec();
+    const product = await this.productModel.findById(id).populate('user').exec();
     if (!product) throw new NotFoundException(`Product with ID ${id} not found`);
     return this.toResponse(product);
   }
@@ -29,14 +29,14 @@ export class ProductsService {
   async update(id: string, updateProductInput: UpdateProductInput) {
     this.validateObjectId(id, 'Product ID');
 
-    if (updateProductInput.userId) {
-      this.validateObjectId(updateProductInput.userId, 'User ID');
+    if (updateProductInput.user) {
+      this.validateObjectId(updateProductInput.user, 'User ID');
     }
 
 
     const product = await this.productModel
       .findByIdAndUpdate(id, updateProductInput, { new: true, runValidators: true })
-      .populate('userId')
+      .populate('user')
       .exec();
 
     if (!product) throw new NotFoundException(`Product with ID ${id} not found`);
@@ -45,7 +45,7 @@ export class ProductsService {
 
   async remove(id: string) {
     this.validateObjectId(id, 'Product ID');
-    const product = await this.productModel.findByIdAndDelete(id).populate('userId').exec();
+    const product = await this.productModel.findByIdAndDelete(id).populate('user').exec();
     if (!product) throw new NotFoundException(`Product with ID ${id} not found`);
     return this.toResponse(product);
   }
@@ -70,11 +70,11 @@ export class ProductsService {
       productId: product?._id,
       name: product.name,
       price: product.price,
-      userId: product.userId ? {
-        id: product.userId._id,
-        name: product.userId.name,
-        email: product.userId.email,
-        age: product.userId.age,
+      user: product.user ? {
+        id: product.user._id,
+        name: product.user.name,
+        email: product.user.email,
+        age: product.user.age,
       } : null,
     };
   }
