@@ -35,11 +35,12 @@ export class ProductsService {
 
 
     const product = await this.productModel
-      .findByIdAndUpdate(id, updateProductInput, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, updateProductInput, { returnDocument: 'after', runValidators: true })
       .populate('user')
       .exec();
-
+    console.log(product);
     if (!product) throw new NotFoundException(`Product with ID ${id} not found`);
+    
     return this.toResponse(product);
   }
 
