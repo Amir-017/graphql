@@ -8,6 +8,22 @@ export type ProductDocument = HydratedDocument<Product>;
 
 @ObjectType()
 @Schema()
+export class ClearAllProduct{
+  @Field(() => [Product])
+  @Prop()
+
+  products: Product[];
+  @Field()
+  @Prop()
+  
+  checkRead: string;
+  @Field()
+  @Prop()
+  checkDelete: string;
+}
+
+@Schema()
+@ObjectType()
 export class Product {
   @Field(() => ID)
   @Prop()

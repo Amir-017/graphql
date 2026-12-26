@@ -15,6 +15,12 @@ type Users {
   status: Int!
 }
 
+type ClearAllProduct {
+  products: [Product!]!
+  checkRead: String!
+  checkDelete: String!
+}
+
 type Product {
   productId: ID!
   name: String!
@@ -36,7 +42,7 @@ type Mutation {
   createProduct(createProductInput: CreateProductInput!): Product!
   updateProduct(id: String!, updateProductInput: UpdateProductInput!): Product!
   removeProduct(id: String!): Product!
-  removeAllProduct: [Product!]!
+  removeAllProduct: ClearAllProduct!
 }
 
 input CreateUserInput {

@@ -1,6 +1,6 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { ProductsService } from './products.service.js';
-import { Product } from './entities/product.entity.js';
+import { ClearAllProduct, Product } from './entities/product.entity.js';
 import { CreateProductInput } from './dto/create-product.input.js';
 import { UpdateProductInput } from './dto/update-product.input.js';
 
@@ -33,7 +33,7 @@ export class ProductsResolver {
     return this.productsService.remove(id);
   }
 
-  @Mutation(() => [Product])
+  @Mutation(() => ClearAllProduct)
   removeAllProduct() {
     return this.productsService.removeAll();
   }

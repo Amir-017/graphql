@@ -33,7 +33,7 @@ export class ProductsService {
       this.validateObjectId(updateProductInput.userId, 'User ID');
     }
 
-    
+
     const product = await this.productModel
       .findByIdAndUpdate(id, updateProductInput, { new: true, runValidators: true })
       .populate('userId')
@@ -50,15 +50,13 @@ export class ProductsService {
     return this.toResponse(product);
   }
 
-  async removeAll() {    
-    // const products = await this.productModel.find().exec();
-    // if (products.length === 0) {
-    //   throw new NotFoundException('No products found to delete');
-    // }
-    // await this.productModel.deleteMany().exec();
-    // return products.map((product) => this.toResponse(product));
+  async removeAll() {
     const products = await this.productModel.deleteMany().exec();
-    return products
+    return {
+      products: [],
+      checkRead: 'success',
+      checkDelete: 'All products deleted successfully',
+    }
   }
 
   private validateObjectId(id: string, fieldName: string) {
