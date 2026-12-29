@@ -11,7 +11,9 @@ import { ProductsModule } from './products/products.module.js';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost/graphql-nestjs'),
+    MongooseModule.forRoot(
+      process.env.MONGO_URI ?? 'mongodb://localhost/graphql-nestjs',
+    ),
 
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,

@@ -11,7 +11,7 @@ export class UsersResolver {
   @Mutation(() => User)
   createUser(@Args('createUserInput') createUserInput: CreateUserInput) {
     return this.usersService.create(createUserInput);
-  }
+  }     
     
   @Query(() => Users, { name: 'Allusers' })
   findAll() {

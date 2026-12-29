@@ -10,7 +10,13 @@ export class UsersService {
   constructor(@InjectModel(User.name) private readonly userModel: Model<User>) {}
   async create(createUserInput: CreateUserInput) {
   const createdUser = await this.userModel.create(createUserInput);
-    return createdUser;
+  console.log(createdUser);
+    return {
+      id: createdUser?._id.toString(),
+      name: createdUser?.name,
+      email: createdUser?.email,
+      age: createdUser?.age,
+    };
   }
 
   async findAll() {
