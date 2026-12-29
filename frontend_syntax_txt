@@ -1,0 +1,58 @@
+/*
+export const ProductGraphql = () => {
+    const [data, setData] = useState([]);
+    const query = `
+    query{
+  products{
+    name
+    price
+    user{
+      name
+      age
+      email
+      id
+    }
+  }
+}
+`
+    const getData = async () => {
+        const response = await axios.post("http://localhost:3000/graphql", {
+            query: query
+        })
+        setData(response.data.data.products)
+    }
+
+    const postData = async () => {
+        const response = await axios.post("http://localhost:3000/graphql", {
+            query: `
+          mutation{
+  removeProduct(id:"6b2fa1b7243dd29be2c46289"){
+    name
+    price
+    user{
+      id
+      name
+      email
+      age
+    }
+  }
+}
+ `
+        })
+        console.log(response.data.data?.removeProduct)
+    }
+    useEffect(() => {
+        getData()
+
+    }, [])
+*/
+
+/////////////////////////////////////////
+/////////////////////////////////////////
+/////////////////////////////////////////
+// some important notes about the graphql frontend:
+// 1- any http request to the graphql endpoint should be a post request, not get request.
+// 2- the body of the request should be a json object with a single key called "query" and the value of this key should be the graphql query or mutation as a string.
+// 3- the response of the request will be a json object with a single key called "data" and the value of this key will be the result of the query or mutation.
+// 4- if there is an error in the query or mutation, the response will have a key called "errors" which will contain an array of error objects.
+// 5- you can use axios or fetch to make the http requests to the graphql endpoint.
